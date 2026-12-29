@@ -4,9 +4,9 @@ sidebar_position: 3
 
 # Supported Datasets
 
-GoodWoolf includes the following datasets. The stage column shows where each dataset is intended to be used.
+GoodWoolf includes the following datasets. The operator column shows where each dataset is intended to be used.
 
-| Dataset ID | Stage | Notes |
+| Dataset ID | Operator | Notes |
 | --- | --- | --- |
 | `nvidia/climbmix` | NTP | ClimbMix pretraining corpus; upstream `nvidia/Nemotron-ClimbMix`. |
 | `alea-institute/kl3m-usc` | NTP | KL3M US Code corpus; upstream `alea-institute/kl3m-data-usc`. |
@@ -31,4 +31,4 @@ gw dataset fetch <DATASET>
 gw dataset prepare <DATASET>
 ```
 
-Dataset subcommands also support `gw dataset metadata <DATASET> [--split SPLIT]` and `gw dataset sample <DATASET> [START] [COUNT] [--split SPLIT]` for inspecting prepared data. See [Train Model](/usage/train-model) for stage selection.
+Dataset subcommands also support `gw dataset metadata <DATASET> [--split SPLIT]` and `gw dataset sample <DATASET> [START] [COUNT] [--split SPLIT] [--seed SEED] [--save-as <VENDOR>/<DATASET>]` for inspecting or saving prepared data. `--seed` shuffles records with a fixed-size buffer before sampling. `--save-as` writes the sampled raw source rows to `<split>.parquet` (or `combined.parquet` when `--split` is omitted) and copies the dataset module so the new ID can be loaded. See [Train Model](/usage/train-model) for operator selection.

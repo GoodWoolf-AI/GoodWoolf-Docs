@@ -4,7 +4,7 @@ sidebar_position: 9
 
 # Publish a Model Update
 
-Publishing a model update is similar to publishing a new model. The difference is that the weights are the result of NTP, SFT, RL, or aggregation of model deltas, rather than the creation of randomized weights (`RND`).
+Publishing a model update is similar to publishing a new model. The difference is that the weights are the result of NTP, SFT, RL, or merging of model deltas, rather than the creation of randomized weights (`RND`).
 
 To publish a model update:
 
@@ -20,14 +20,14 @@ gw save <vendor>/<model> --load-path $GOODWOOLF_MODELS/<vendor>/<model>/chpt.pt
 3. Create a PR for the [Training Ledger](/features/training-ledger) repo with the ledger file:
 - `<gw_ledger_repo>/<vendor>/<model>/training.ledger.json`
 
-Add a new entry to the model ledger using the stage code that produced the weights:
+Add a new entry to the model ledger using the operator that produced the weights:
 ```bash
-gw ledger create <vendor>/<model> --stage NTP
+gw ledger create <vendor>/<model> --operator NTP --inputs <BASE_MODEL_ID>
 ```
 
-Use `NTP`, `SFT`, `RL`, or `AGG` for base pretraining, fine-tuning, reinforcement learning, or aggregated updates. `RND` is reserved for publishing new randomized models.
+Use `NTP`, `SFT`, `RL`, or `MRG` for base pretraining, fine-tuning, reinforcement learning, or merged updates. `RND` is reserved for publishing new randomized models.
 
-Update the `training.ledger.json` in (3) and set the new entry's `url` to the URL in (2) where the updated weights are uploaded. Set the `operator` to the matching stage code. Set the `inputs` to the base training model or a list of aggregated models, each referenced by its `<MODEL_ID>`. Check the entry:
+Update the `training.ledger.json` in (3) and set the new entry's `url` to the URL in (2) where the updated weights are uploaded. Set the `operator` to the matching stage code. Set the `inputs` to the base training model or a list of merged models, each referenced by its `<MODEL_ID>`. Check the entry:
 ```bash
 gw ledger check <vendor>/<model>
 ```

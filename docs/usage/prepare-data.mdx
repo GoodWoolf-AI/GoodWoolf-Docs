@@ -10,7 +10,7 @@ Training data is private, but the project bundles a small set of public datasets
 gw dataset list
 ```
 
-| Dataset ID | Stage | Notes |
+| Dataset ID | Operator | Notes |
 | --- | --- | --- |
 | `nvidia/climbmix` | NTP | ClimbMix pretraining corpus; upstream `nvidia/Nemotron-ClimbMix`. |
 | `alea-institute/kl3m-usc` | NTP | KL3M US Code corpus; upstream `alea-institute/kl3m-data-usc`. |
@@ -29,6 +29,6 @@ gw dataset fetch <DATASET>
 gw dataset prepare <DATASET>
 ```
 
-For example, `gw dataset fetch openai/gsm8k` followed by `gw dataset prepare openai/gsm8k` prepares the GSM8K dataset for SFT and RL. Use `gw dataset metadata <DATASET> [--split SPLIT]` to print statistics and `gw dataset sample <DATASET> [START] [COUNT] [--split SPLIT]` to inspect records.
+For example, `gw dataset fetch openai/gsm8k` followed by `gw dataset prepare openai/gsm8k` prepares the GSM8K dataset for SFT and RL. Use `gw dataset metadata <DATASET> [--split SPLIT]` to print statistics and `gw dataset sample <DATASET> [START] [COUNT] [--split SPLIT] [--seed SEED] [--save-as <VENDOR>/<DATASET>]` to inspect or save records. `--seed` shuffles records before sampling. `--save-as` writes the sampled raw source rows to `<split>.parquet` (or `combined.parquet` when `--split` is omitted) and copies the dataset module to the new ID.
 
-Prepared data is written under `$GOODWOOLF_DATA/<DATASET>`. Training stages load it by passing the same ID with `--data-name`; see [Train Model](train-model).
+Prepared data is written under `$GOODWOOLF_DATA/<DATASET>`. Training operators load it by passing the same ID with `--data-name`; see [Train Model](train-model).

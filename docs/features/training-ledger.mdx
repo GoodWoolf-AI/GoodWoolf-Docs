@@ -20,11 +20,11 @@ Each update is represented by an entry in the file, using the following format:
   "inputs": [
     "<input_model_id>"
   ],
-  "operator": "NTP"
+  "operator": "<operator>"
 }
 ```
 
-The `id` entry is the SHA-1 hash of all the files listed in `weights`, combined. `inputs` references the parent model IDs; the zero-stage `RND` entry has no inputs.
+The `id` entry is the SHA-1 hash of all the files listed in `weights`, combined. `inputs` references the `id` (`<model_id>`) values of parent ledger entries; the zero-stage `RND` entry has no inputs.
 
 Ledger entries use stage-code operators:
 
@@ -34,16 +34,16 @@ Ledger entries use stage-code operators:
 | `NTP` | Base pretraining update. |
 | `SFT` | Supervised fine-tuning update. |
 | `RL` | Reinforcement-learning update. |
-| `AGG` | Aggregated update. |
+| `MRG` | Model weights merge update. |
 
 Create and check entries with:
 
 ```bash
-gw ledger create <vendor>/<model> --stage <OPERATOR>
+gw ledger create <vendor>/<model> --operator <OPERATOR> [--inputs <ID1,ID2,...>]
 gw ledger check <vendor>/<model>
 ```
 
-Use `gw ledger create <vendor>/<model> --stage RND` when publishing a new model with randomized weights. Use `NTP`, `SFT`, `RL`, or `AGG` for updates produced by those stages or by aggregation.
+Use `gw ledger create <vendor>/<model> --operator RND` when publishing a new model with randomized weights. Use `NTP`, `SFT`, `RL`, or `MRG` for updates produced by those stages or by merging. For updates/merges, pass the parent entry `id` values (`<model_id>` in the entry JSON) as a comma-separated list with `--inputs`.
 
 Ledger entry IDs are referenced with `--model-id` by model commands:
 
@@ -52,5 +52,3 @@ gw pull <vendor>/<model> [--model-id <MODEL_ID>]
 gw checkout <vendor>/<model> --model-id <MODEL_ID>
 gw merge <vendor>/<model> --data-name <DATASET> --model-id <MODEL_ID>
 ```
-
-Migration note: older documentation used `randomized`, `pretrained`, `finetuned`, and `aggregated`. These are legacy names, not current operator values.

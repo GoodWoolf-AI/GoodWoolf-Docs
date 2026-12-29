@@ -9,7 +9,7 @@ The `gw` command is the current CLI entry point; `goodwoolf` is an equivalent al
 The usage examples use the following template variables:
 - `<vendor>/<model>` - Model namespace containing the vendor (owner) name and model ID, for example `GoodWoolf/Puppy`, `OpenAI-Community/GPT2`, or `Qwen/Qwen2-0.5B`.
 - `<DATASET>` (`<vendor>/<dataset>`) - Bundled dataset ID, for example `nvidia/climbmix` or `openai/gsm8k`.
-- `<MODEL_ID>` - Training ledger entry ID. Pass it with `--model-id` to `gw pull`, `gw checkout`, and `gw merge`.
+- `<MODEL_ID>` - Training ledger entry ID (the `id` field, `<model_id>`, in the entry JSON). Pass it with `--model-id` to `gw pull`, `gw checkout`, and `gw merge`, or in a comma-separated list with `--inputs` to `gw ledger create` and `gw push`.
 - `<gw_repo>` - Path to the repo's root directory (cloned via Git).
 - `<gw_ledger_repo>` - Path to the [Training Ledger](/features/training-ledger) repo's root directory (cloned via Git). The project reads this path from the environment variable `GOODWOOLF_LEDGER`.
 

@@ -27,10 +27,10 @@ Then choose one of the two ways to publish.
 Use this when the model weights download URL is your own Hugging Face repo. GoodWoolf uploads the weights and creates the Training Ledger PR for you in a single step:
 
 ```bash
-gw push <vendor>/<model> --stage <operator>
+gw push <vendor>/<model> --operator <OPERATOR> --inputs <ID1,ID2,...>
 ```
 
-The operator value declares how the model was created. For a new model the weights were randomized and the operator is RND.
+The operator value declares how the model was created. For a new model the weights were randomized and the operator is RND. `--inputs` is a comma-separated list of parent IDs from the [Training Ledger](/features/training-ledger), where each ID is the `id` (`<model_id>`) of an existing ledger entry. Omit `--inputs` for `RND`.
 
 To confirm the PR is created, list all PRs and check if yours is included:
 
@@ -41,7 +41,7 @@ hf discussions list goodwoolf/training-ledger --repo-type=dataset --kind pull_re
 To add more changes to that same PR later, pass its number:
 
 ```bash
-gw push <vendor>/<model> --stage <operator> --pr-num <PR_NUMBER>
+gw push <vendor>/<model> --operator <OPERATOR> --inputs <ID1,ID2,...> --pr-num <PR_NUMBER>
 ```
 
 ## 2. Long Way (Arbitrary Download URL)
@@ -64,7 +64,7 @@ Use this when you want to host the weights yourself and use an arbitrary downloa
 
    Add a new entry to the model ledger using `RND`, the zero stage for a newly published model with randomized weights:
    ```bash
-   gw ledger create <vendor>/<model> --stage RND
+   gw ledger create <vendor>/<model> --operator RND
    ```
 
    Update the `training.ledger.json` in (3) and set the new entry's `url` to the URL in (1) where the initial model weights are uploaded, then check the entry:

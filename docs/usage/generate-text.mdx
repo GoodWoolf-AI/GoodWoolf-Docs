@@ -4,10 +4,10 @@ sidebar_position: 5
 
 # Generate Text
 
-To generate text from a single prompt with the active or specified weights:
+To generate text from a single prompt with the active weights:
 
 ```bash
-gw run <vendor>/<model> --prompt "Initial prompt" [--load-path PATH] [--max-tokens N]
+gw run <vendor>/<model> --prompt "Initial prompt" [--max-tokens N] [--file-path]
 ```
 
-`--load-path` defaults to the active weights for the model. For an interactive conversation, use [Chat](chat).
+With `--file-path`, `--prompt` is treated as a file path and the prompt is read from that file. For an interactive conversation, use [Chat](chat).
